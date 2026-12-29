@@ -162,6 +162,7 @@
   table{width:100%;border-collapse:collapse;font-size:14px}
   th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   th{color:var(--muted);font-weight:600;background:var(--bg-soft)}
+  #roadmap tbody th,#faq tbody th{color:inherit;font-weight:inherit;background:none}
   .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
   .tag.done{color:var(--ok);border-color:rgba(55,211,155,.35)}
   .tag.soon{color:var(--warn);border-color:rgba(255,180,84,.35)}
@@ -334,7 +335,7 @@
   </section>
 
   <section id="arch">
-    <h2>技术架构</h2>
+    <h2 id="arch-title">技术架构</h2>
     <p class="sec-desc">前端 Electron 负责界面与体验，后端 Java 25 负责逻辑与状态，HTTP + WebSocket 打通实时通信。</p>
     <div class="grid g2">
       <div class="card">
@@ -347,7 +348,7 @@
       </div>
     </div>
     <div class="card" style="margin-top:16px">
-      <table>
+      <table aria-labelledby="arch-title">
         <tbody>
           <tr><th>桌面端</th><td>Electron（Chromium + Node.js）</td></tr>
           <tr><th>移动端</th><td>手机版 App（安装即用）</td></tr>
@@ -438,18 +439,18 @@
   </section>
 
   <section id="roadmap">
-    <h2>未来规划</h2>
+    <h2 id="roadmap-title">未来规划</h2>
     <p class="sec-desc">桌面 + 手机双端已就位，接下来继续打磨体验、扩展能力。</p>
     <div class="card">
-      <table>
+      <table aria-labelledby="roadmap-title">
         <thead>
           <tr><th>阶段</th><th>功能</th><th>状态</th></tr>
         </thead>
         <tbody>
-          <tr><td>已上线</td><td>Windows 桌面版 / 手机版<br>文字、图片文件、加好友/删好友、小工具（日历待办 + 自动提醒）、小游戏、举报、联系我们、用户使用规范、消息提示音</td><td><span class="tag done">✅ 已上线</span></td></tr>
-          <tr><td>近期</td><td>语音通话 / 视频通话<br>频道功能（类似 Discord 频道）<br>待办多端同步<br>拉黑 / 黑名单管理</td><td><span class="tag soon">🔜 规划中</span></td></tr>
-          <tr><td>中期</td><td>第三方开发者平台开放<br>macOS / Linux 桌面客户端</td><td><span class="tag soon">🔜 规划中</span></td></tr>
-          <tr><td>远期</td><td>短信 SDK 接入<br>更多小游戏与内置工具</td><td><span class="tag">📋 待定</span></td></tr>
+          <tr><th scope="row">已上线</th><td>Windows 桌面版 / 手机版<br>文字、图片文件、加好友/删好友、小工具（日历待办 + 自动提醒）、小游戏、举报、联系我们、用户使用规范、消息提示音</td><td><span class="tag done">✅ 已上线</span></td></tr>
+          <tr><th scope="row">近期</th><td>语音通话 / 视频通话<br>频道功能（类似 Discord 频道）<br>待办多端同步<br>拉黑 / 黑名单管理</td><td><span class="tag soon">🔜 规划中</span></td></tr>
+          <tr><th scope="row">中期</th><td>第三方开发者平台开放<br>macOS / Linux 桌面客户端</td><td><span class="tag soon">🔜 规划中</span></td></tr>
+          <tr><th scope="row">远期</th><td>短信 SDK 接入<br>更多小游戏与内置工具</td><td><span class="tag">📋 待定</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -466,23 +467,23 @@
   </section>
 
   <section id="faq">
-    <h2>使用须知 &amp; 已知限制</h2>
+    <h2 id="faq-title">使用须知 &amp; 已知限制</h2>
     <p class="sec-desc">我们把现状摊开讲，不含糊。</p>
     <div class="card">
-      <table>
+      <table aria-labelledby="faq-title">
         <thead><tr><th>项目</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td>当前版本</td><td>v1.1.1（内测版，自 v0.1 起持续迭代）</td></tr>
-          <tr><td>桌面版系统</td><td>Windows 7 / 10 / 11（x64）</td></tr>
-          <tr><td>手机版</td><td>✅ 已上线，见上方下载</td></tr>
-          <tr><td>Java 环境</td><td>仅桌面版需要：安装 Java 25 并配置环境变量</td></tr>
-          <tr><td>网络</td><td>需要互联网连接（待办提醒由客户端本地定时触发）</td></tr>
-          <tr><td>短信验证</td><td>验证码自动生成，无需真实手机接收（暂无预算接入短信 SDK）</td></tr>
-          <tr><td>消息提示音</td><td>v1.1.1 起支持，<b>固定内置、不可关闭</b>，确保不漏消息</td></tr>
-          <tr><td>拉黑功能</td><td>暂无，当前仅支持删除好友，已列入规划</td></tr>
-          <tr><td>安装包体积</td><td>桌面版未内置 JRE，体积更小，但需自行装 Java 25</td></tr>
-          <tr><td>用户使用规范</td><td>v1.1.0 起随客户端提供，请遵守后再使用</td></tr>
-          <tr><td>开源情况</td><td>软件为闭源软件，不开放源代码</td></tr>
+          <tr><th scope="row">当前版本</th><td>v1.1.1（内测版，自 v0.1 起持续迭代）</td></tr>
+          <tr><th scope="row">桌面版系统</th><td>Windows 7 / 10 / 11（x64）</td></tr>
+          <tr><th scope="row">手机版</th><td>✅ 已上线，见上方下载</td></tr>
+          <tr><th scope="row">Java 环境</th><td>仅桌面版需要：安装 Java 25 并配置环境变量</td></tr>
+          <tr><th scope="row">网络</th><td>需要互联网连接（待办提醒由客户端本地定时触发）</td></tr>
+          <tr><th scope="row">短信验证</th><td>验证码自动生成，无需真实手机接收（暂无预算接入短信 SDK）</td></tr>
+          <tr><th scope="row">消息提示音</th><td>v1.1.1 起支持，<b>固定内置、不可关闭</b>，确保不漏消息</td></tr>
+          <tr><th scope="row">拉黑功能</th><td>暂无，当前仅支持删除好友，已列入规划</td></tr>
+          <tr><th scope="row">安装包体积</th><td>桌面版未内置 JRE，体积更小，但需自行装 Java 25</td></tr>
+          <tr><th scope="row">用户使用规范</th><td>v1.1.0 起随客户端提供，请遵守后再使用</td></tr>
+          <tr><th scope="row">开源情况</th><td>软件为闭源软件，不开放源代码</td></tr>
         </tbody>
       </table>
     </div>
